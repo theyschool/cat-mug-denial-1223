@@ -98,7 +98,7 @@ def main():
     md.ellipse(box(700, 616, 880, 688), fill=(52, 104, 140))          # rim
     md.ellipse(box(716, 626, 864, 678), fill=(74, 42, 22))            # coffee inside
     # handle on the left while upright, so tipping the mug puts it on top
-    md.arc(box(618, 688, 724, 814), start=88, end=272, fill=(52, 104, 140),
+    md.arc(box(636, 688, 764, 814), start=88, end=272, fill=(52, 104, 140),
            width=26 * S)                                              # handle
     mug = mug.rotate(-96, resample=Image.BICUBIC, center=pt(790, 800))
     img.paste(mug, (0, 0), mug)
