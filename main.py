@@ -97,9 +97,9 @@ def main():
     md.rectangle(box(700, 806, 880, 830), fill=(240, 244, 246))
     md.ellipse(box(700, 616, 880, 688), fill=(52, 104, 140))          # rim
     md.ellipse(box(716, 626, 864, 678), fill=(74, 42, 22))            # coffee inside
-    md.arc(box(862, 676, 968, 826), start=300, end=120, fill=(52, 104, 140),
+    # handle on the left while upright, so tipping the mug puts it on top
+    md.arc(box(618, 688, 724, 814), start=88, end=272, fill=(52, 104, 140),
            width=26 * S)                                              # handle
-    md.ellipse(box(726, 740, 762, 776), fill=(255, 255, 255, 70))     # gloss
     mug = mug.rotate(-96, resample=Image.BICUBIC, center=pt(790, 800))
     img.paste(mug, (0, 0), mug)
     d = ImageDraw.Draw(img, "RGBA")
@@ -111,11 +111,11 @@ def main():
     outline = (146, 82, 36)
 
     # tail curling around, tip twitching up
-    d.line([pt(540, 880), pt(650, 906), pt(716, 862), pt(700, 788)],
+    d.line([pt(540, 880), pt(636, 908), pt(688, 866), pt(668, 796)],
            fill=fur, width=52 * S, joint="curve")
-    for (x, y) in [(646, 900), (692, 872), (708, 826)]:
+    for (x, y) in [(632, 902), (672, 874), (680, 830)]:
         d.line([pt(x - 16, y - 20), pt(x + 18, y + 16)], fill=fur_dark, width=13 * S)
-    d.ellipse(box(668, 748, 732, 812), fill=cream)                    # tail tip
+    d.ellipse(box(636, 758, 700, 822), fill=cream)                    # tail tip
 
     # body: a calm, upright loaf
     d.ellipse(box(196, 512, 574, 928), fill=fur)
